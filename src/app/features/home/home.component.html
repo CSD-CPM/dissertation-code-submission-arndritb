@@ -1,0 +1,81 @@
+<ion-content class="home-content">
+    <ion-grid class="home-grid">
+        <ion-row class="ion-justify-content-center ion-align-items-center hero-section">
+            <ion-col size="12" sizeMd="10" sizeLg="8">
+                <div class="hero-content">
+                    <h1 class="hero-title">Collaborative Learning Platform</h1>
+                    <p class="hero-subtitle">
+                        Connect, collaborate, and learn together with your peers.
+                        Join study groups, share notes, and track your progress.
+                    </p>
+                    <div class="hero-actions">
+                        <ion-button [routerLink]="nav.login" size="large" color="primary">
+                            <ion-icon name="log-in" slot="start"></ion-icon>
+                            Sign In
+                        </ion-button>
+                        <ion-button [routerLink]="nav.registration" size="large" fill="outline" color="primary">
+                            <ion-icon name="person-add" slot="start"></ion-icon>
+                            Get Started
+                        </ion-button>
+                    </div>
+                </div>
+            </ion-col>
+        </ion-row>
+
+        <ion-row class="features-section">
+            <ion-col size="12">
+                <h2 class="section-title">Features</h2>
+            </ion-col>
+            <ion-col size="12" sizeMd="4">
+                <ion-card class="feature-card">
+                    <ion-card-header>
+                        <ion-icon name="people" class="feature-icon"></ion-icon>
+                        <ion-card-title>Study Groups</ion-card-title>
+                        <ion-card-subtitle>Join or create study groups</ion-card-subtitle>
+                    </ion-card-header>
+                    <ion-card-content>
+                        Collaborate with classmates, share resources, and work together on projects.
+                    </ion-card-content>
+                </ion-card>
+            </ion-col>
+            <ion-col size="12" sizeMd="4">
+                <ion-card class="feature-card">
+                    <ion-card-header>
+                        <ion-icon name="document-text" class="feature-icon"></ion-icon>
+                        <ion-card-title>Shared Notes</ion-card-title>
+                        <ion-card-subtitle>Create and share notes</ion-card-subtitle>
+                    </ion-card-header>
+                    <ion-card-content>
+                        Take notes together, edit collaboratively, and keep everyone in sync.
+                    </ion-card-content>
+                </ion-card>
+            </ion-col>
+            <ion-col size="12" sizeMd="4">
+                <ion-card class="feature-card">
+                    <ion-card-header>
+                        <ion-icon name="trophy" class="feature-icon"></ion-icon>
+                        <ion-card-title>Progress Tracking</ion-card-title>
+                        <ion-card-subtitle>Gamified learning experience</ion-card-subtitle>
+                    </ion-card-header>
+                    <ion-card-content>
+                        Earn XP, unlock achievements, and track your learning progress.
+                    </ion-card-content>
+                </ion-card>
+            </ion-col>
+        </ion-row>
+
+        <ion-row class="cta-section">
+            <ion-col size="12" sizeMd="8" sizeLg="6">
+                <ion-card class="cta-card">
+                    <ion-card-content>
+                        <h3>Ready to start learning together?</h3>
+                        <p>Join thousands of students who are already collaborating and achieving their goals.</p>
+                        <ion-button [routerLink]="nav.registration" expand="block" size="large" color="primary">
+                            Create Your Account
+                        </ion-button>
+                    </ion-card-content>
+                </ion-card>
+            </ion-col>
+        </ion-row>
+    </ion-grid>
+</ion-content>

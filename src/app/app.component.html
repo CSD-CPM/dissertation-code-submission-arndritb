@@ -1,0 +1,12 @@
+<ion-app>
+  <ion-header>
+    <app-navbar></app-navbar>
+  </ion-header>
+
+  <ion-content [scrollY]="false" class="app-content">
+    <ion-router-outlet></ion-router-outlet>
+  </ion-content>
+
+  <app-loading-overlay></app-loading-overlay>
+  <app-toast></app-toast>
+</ion-app>

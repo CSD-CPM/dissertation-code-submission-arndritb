@@ -1,0 +1,107 @@
+<ion-content class="ion-padding dashboard-content" [fullscreen]="true">
+  <ion-grid fixed>
+    <ion-row class="dashboard-row" responsive>
+      <ion-col size="12" sizeLg="6">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>Workspace</ion-card-title>
+            <ion-card-subtitle>Signed in as {{ me()?.email }}</ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-item class="workspace-item" lines="none">
+              <ion-label position="stacked">Start a direct message</ion-label>
+              <ion-input [ngModel]="targetUid()" (ngModelChange)="targetUid.set($event)" placeholder="User ID to DM"
+                clear-input="true"></ion-input>
+              <ion-button slot="end" color="primary" (click)="startWith()">
+                Start DM
+              </ion-button>
+            </ion-item>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <ion-col size="12" sizeLg="6">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>Quick links</ion-card-title>
+            <ion-card-subtitle>Jump to a workspace action</ion-card-subtitle>
+          </ion-card-header>
+          <div class="quick-links-grid">
+            <div class="quick-link-card" [routerLink]="go(nav.dms)">
+              <div class="quick-link-icon">
+                <ion-icon name="chatbubbles-outline"></ion-icon>
+              </div>
+              <div class="quick-link-content">
+                <h3 class="quick-link-title">Direct Messages</h3>
+                <p class="quick-link-subtitle">Start conversations</p>
+              </div>
+              <ion-icon name="chevron-forward-outline" class="quick-link-arrow"></ion-icon>
+            </div>
+
+            <div class="quick-link-card" [routerLink]="go(nav.groups)">
+              <div class="quick-link-icon">
+                <ion-icon name="people-outline"></ion-icon>
+              </div>
+              <div class="quick-link-content">
+                <h3 class="quick-link-title">My Groups</h3>
+                <p class="quick-link-subtitle">View workspaces</p>
+              </div>
+              <ion-icon name="chevron-forward-outline" class="quick-link-arrow"></ion-icon>
+            </div>
+
+            <div class="quick-link-card" [routerLink]="go(nav.createGroup)">
+              <div class="quick-link-icon create-icon">
+                <ion-icon name="add-circle-outline"></ion-icon>
+              </div>
+              <div class="quick-link-content">
+                <h3 class="quick-link-title">Create Group</h3>
+                <p class="quick-link-subtitle">New workspace</p>
+              </div>
+              <ion-icon name="chevron-forward-outline" class="quick-link-arrow"></ion-icon>
+            </div>
+
+            <div class="quick-link-card" [routerLink]="go(nav.joinGroup)">
+              <div class="quick-link-icon join-icon">
+                <ion-icon name="log-in-outline"></ion-icon>
+              </div>
+              <div class="quick-link-content">
+                <h3 class="quick-link-title">Join Group</h3>
+                <p class="quick-link-subtitle">Enter invite code</p>
+              </div>
+              <ion-icon name="chevron-forward-outline" class="quick-link-arrow"></ion-icon>
+            </div>
+
+            <div class="quick-link-card" [routerLink]="go(nav.profile)">
+              <div class="quick-link-icon profile-icon">
+                <ion-icon name="person-circle-outline"></ion-icon>
+              </div>
+              <div class="quick-link-content">
+                <h3 class="quick-link-title">Profile</h3>
+                <p class="quick-link-subtitle">Settings & stats</p>
+              </div>
+              <ion-icon name="chevron-forward-outline" class="quick-link-arrow"></ion-icon>
+            </div>
+
+            <div class="quick-link-card" [routerLink]="go(nav.mentions)">
+              <div class="quick-link-icon mentions-icon">
+                <ion-icon name="notifications-outline"></ion-icon>
+              </div>
+              <div class="quick-link-content">
+                <h3 class="quick-link-title">Mentions</h3>
+                <p class="quick-link-subtitle">Your notifications</p>
+              </div>
+              <ion-icon name="chevron-forward-outline" class="quick-link-arrow"></ion-icon>
+            </div>
+          </div>
+
+          <div class="sign-out-section">
+            <button class="sign-out-button" (click)="logout()">
+              <ion-icon name="exit-outline"></ion-icon>
+              <span>Sign Out</span>
+            </button>
+          </div>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

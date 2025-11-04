@@ -1,0 +1,159 @@
+<ion-header collapse="condense">
+  <ion-toolbar>
+    <ion-title>Group Members</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="group-members-content" fullscreen>
+  <ion-grid fixed>
+    <ion-row>
+      <ion-col size="12">
+        <app-group-section-nav [groupId]="groupId"></app-group-section-nav>
+      </ion-col>
+    </ion-row>
+
+    @if (inviteCode) {
+    <ion-row>
+      <ion-col size="12">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-subtitle>Invite teammates</ion-card-subtitle>
+            <ion-card-title>Share the group access details</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-list lines="none">
+              <ion-item>
+                <ion-label>
+                  <h3>Member link</h3>
+                  <p>{{ groupUrl() }}</p>
+                </ion-label>
+                <ion-button fill="outline" size="small" (click)="copy(groupUrl())">
+                  Copy
+                </ion-button>
+              </ion-item>
+              <ion-item>
+                <ion-label>
+                  <h3>Invite link</h3>
+                  <p>{{ inviteUrl() }}</p>
+                </ion-label>
+                <ion-button fill="outline" size="small" (click)="copy(inviteUrl())">
+                  Copy
+                </ion-button>
+              </ion-item>
+              <ion-item>
+                <ion-label>
+                  <h3>Invite code</h3>
+                  <p>{{ inviteCode }}</p>
+                </ion-label>
+                <ion-button fill="outline" size="small" (click)="copy(inviteCode!)">
+                  Copy code
+                </ion-button>
+              </ion-item>
+            </ion-list>
+            <ion-button expand="block" fill="clear" color="primary" (click)="regen()">
+              Regenerate code
+            </ion-button>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+    }
+
+    <ion-row>
+      <ion-col size="12">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>Members</ion-card-title>
+            <ion-chip color="light" class="ion-margin-top">
+              <ion-label>{{ members().length }} people</ion-label>
+            </ion-chip>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-list lines="inset">
+              @for (m of members(); track m.id) {
+              <ion-item class="member-item">
+                <ion-avatar slot="start" class="member-avatar">
+                  <img [src]="users.photo(m.id)" alt="" />
+                  @if (getMemberStats(m.id)) {
+                  <div class="level-badge" [class]="'level-' + getLevel(getMemberStats(m.id)?.xp || 0)">
+                    {{ getLevel(getMemberStats(m.id)?.xp || 0) }}
+                  </div>
+                  }
+                </ion-avatar>
+                <ion-label class="member-info">
+                  <div class="member-header">
+                    <h2 class="member-name">{{ users.name(m.id) }}</h2>
+                    <div class="member-role" [class]="'role-' + m.role">
+                      {{ m.role | titlecase }}
+                    </div>
+                  </div>
+                  <div class="member-details">
+                    <p class="member-id">{{ m.id }}</p>
+                    @if (getMemberStats(m.id)) {
+                    <div class="member-stats">
+                      <ion-chip color="primary" size="small" class="xp-chip">
+                        <ion-icon name="star-outline" slot="start"></ion-icon>
+                        <ion-label>{{ getMemberStats(m.id)?.xp || 0 }} XP</ion-label>
+                      </ion-chip>
+                      <ion-chip color="secondary" size="small" class="level-chip">
+                        <ion-icon name="trophy-outline" slot="start"></ion-icon>
+                        <ion-label>Level {{ getLevel(getMemberStats(m.id)?.xp || 0) }}</ion-label>
+                      </ion-chip>
+                      @if (getMemberStats(m.id)?.weeklyXp && (getMemberStats(m.id)?.weeklyXp || 0) > 0) {
+                      <ion-chip color="success" size="small" class="weekly-chip">
+                        <ion-icon name="trending-up-outline" slot="start"></ion-icon>
+                        <ion-label>+{{ getMemberStats(m.id)?.weeklyXp || 0 }} this week</ion-label>
+                      </ion-chip>
+                      }
+                    </div>
+                    } @else {
+                    <div class="no-stats">
+                      <ion-chip color="medium" size="small">
+                        <ion-icon name="stats-chart-outline" slot="start"></ion-icon>
+                        <ion-label>No stats yet</ion-label>
+                      </ion-chip>
+                    </div>
+                    }
+                  </div>
+                </ion-label>
+                <div class="member-actions" slot="end">
+                  <ion-select interface="popover" [ngModel]="m.role" (ngModelChange)="changeRole(m.id, $event)"
+                    class="role-select">
+                    <ion-select-option value="owner">Owner</ion-select-option>
+                    <ion-select-option value="admin">Admin</ion-select-option>
+                    <ion-select-option value="member">Member</ion-select-option>
+                  </ion-select>
+                  <ion-buttons class="action-buttons">
+                    <ion-button fill="clear" color="medium" size="small" (click)="transfer(m.id)"
+                      [disabled]="m.id===me">
+                      Make owner
+                    </ion-button>
+                    <ion-button fill="clear" color="danger" size="small" (click)="kick(m.id)" [disabled]="m.id===me">
+                      Remove
+                    </ion-button>
+                  </ion-buttons>
+                </div>
+              </ion-item>
+              }
+              @if (!members().length) {
+              <ion-item lines="none">
+                <ion-label class="ion-text-center">
+                  No members yet. Share the invite code to bring teammates in.
+                </ion-label>
+              </ion-item>
+              }
+            </ion-list>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col size="12" class="ion-text-right">
+        <ion-button color="danger" fill="clear" (click)="leave()">
+          Leave group
+        </ion-button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

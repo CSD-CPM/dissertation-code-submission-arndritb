@@ -1,0 +1,228 @@
+.dashboard-content {
+  --padding-top: 0;
+  --padding-bottom: 20px;
+}
+
+.dashboard-row {
+  width: 100%;
+  row-gap: 16px;
+}
+
+@media (min-width: 992px) {
+  .dashboard-row {
+    column-gap: 16px;
+  }
+}
+
+.workspace-item {
+  --inner-padding-top: 0;
+  --inner-padding-bottom: 0;
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  --min-height: auto;
+}
+
+.workspace-item::part(native) {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.workspace-item ion-label {
+  margin-bottom: 4px;
+  font-size: 0.95rem;
+  color: var(--ion-color-medium, #64748b);
+}
+
+.workspace-item ion-input {
+  font-size: 0.95rem;
+  flex: 1;
+}
+
+.workspace-item ion-button {
+  flex-shrink: 0;
+}
+
+.workspace-item ion-button:last-of-type {
+  margin-left: 8px;
+}
+
+
+.quick-links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--app-spacing-md);
+  padding: 0;
+}
+
+.quick-link-card {
+  display: flex;
+  align-items: center;
+  padding: var(--app-spacing-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+  overflow: hidden;
+}
+
+.quick-link-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(139, 92, 246, 0.05));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.quick-link-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-large);
+  border-color: var(--color-primary);
+}
+
+.quick-link-card:hover::before {
+  opacity: 1;
+}
+
+.quick-link-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: var(--app-spacing-lg);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.quick-link-icon.create-icon {
+  background: linear-gradient(135deg, var(--color-success), var(--color-tertiary));
+}
+
+.quick-link-icon.join-icon {
+  background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));
+}
+
+.quick-link-icon.profile-icon {
+  background: linear-gradient(135deg, var(--color-warning), var(--color-secondary));
+}
+
+.quick-link-icon.mentions-icon {
+  background: linear-gradient(135deg, var(--color-danger), var(--color-warning));
+}
+
+.quick-link-icon ion-icon {
+  font-size: 1.5rem;
+  color: white;
+}
+
+.quick-link-content {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.quick-link-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 var(--app-spacing-xs) 0;
+  line-height: 1.2;
+}
+
+.quick-link-subtitle {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.quick-link-arrow {
+  font-size: 1.25rem;
+  color: var(--color-text-muted);
+  margin-left: var(--app-spacing-md);
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.quick-link-card:hover .quick-link-arrow {
+  color: var(--color-primary);
+  transform: translateX(4px);
+}
+
+
+.sign-out-section {
+  margin-top: var(--app-spacing-xl);
+  padding-top: var(--app-spacing-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+.sign-out-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--app-spacing-sm);
+  padding: var(--app-spacing-lg);
+  background: linear-gradient(135deg, var(--color-danger), #dc2626);
+  color: white;
+  border: none;
+  border-radius: var(--radius-lg);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-soft);
+}
+
+.sign-out-button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-large);
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+}
+
+.sign-out-button ion-icon {
+  font-size: 1.25rem;
+}
+
+
+@media (max-width: 768px) {
+  .quick-links-grid {
+    grid-template-columns: 1fr;
+    gap: var(--app-spacing-sm);
+  }
+  
+  .quick-link-card {
+    padding: var(--app-spacing-md);
+  }
+  
+  .quick-link-icon {
+    width: 40px;
+    height: 40px;
+    margin-right: var(--app-spacing-md);
+  }
+  
+  .quick-link-icon ion-icon {
+    font-size: 1.25rem;
+  }
+  
+  .quick-link-title {
+    font-size: 0.95rem;
+  }
+  
+  .quick-link-subtitle {
+    font-size: 0.8rem;
+  }
+}

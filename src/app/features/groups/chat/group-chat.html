@@ -1,0 +1,114 @@
+<ion-page>
+  <ion-content class="chat-content" fullscreen>
+    <div class="chat-nav-section">
+      <app-group-section-nav [groupId]="groupId"></app-group-section-nav>
+    </div>
+
+    <div class="chat-status-section">
+      <app-error [msg]="err"></app-error>
+      <app-spinner [show]="loading"></app-spinner>
+      <app-empty *ngIf="!loading && !err && !messages().length" title="No messages yet"
+        subtitle="Start the conversation below."></app-empty>
+    </div>
+
+    <div class="messages-container" *ngIf="!err">
+      <div class="chat-thread">
+        @for (m of messages(); track m.id) {
+        <div class="message-item" [class.message-item--sent]="m.senderId===uid">
+          <ion-avatar [class]="m.senderId===uid ? 'message-avatar message-avatar--sent' : 'message-avatar'"
+            class="message-avatar">
+            <img [src]="users.photo(m.senderId)" alt="" />
+          </ion-avatar>
+
+          <div class="message-bubble" [class.message-bubble--sent]="m.senderId===uid">
+            <div class="message-header">
+              <span class="message-author">{{ m.senderId===uid ? 'You' : users.name(m.senderId) }}</span>
+              <span class="message-time">{{ (m.createdAt?.toDate?.() || m.createdAt) | date:'shortTime' }}</span>
+              @if (m.mentions?.includes(uid)) {
+              <ion-chip color="primary" size="small" class="message-mention" [outline]="m.senderId!==uid">
+                <ion-icon name="at-outline" slot="start"></ion-icon>
+                <ion-label>Mentioned you</ion-label>
+              </ion-chip>
+              }
+            </div>
+
+            <div class="message-text">
+              @for (p of parts(m); track $index) {
+              @switch (p.t) {
+              @case ('mention') {
+              <ion-chip size="small" color="primary" [outline]="m.senderId!==uid" (click)="openProfile(p.uid!)"
+                class="mention-chip">
+                @{{ p.text }}
+              </ion-chip>
+              }
+              @default {
+              <span class="message-text-content">{{ p.text }}</span>
+              }
+              }
+              }
+            </div>
+
+            @if (m.senderId===uid) {
+            <div class="message-footer">
+              <div class="message-status">
+                <ion-icon name="checkmark" [class.seen]="seenCount(m) >= members().length - 1"></ion-icon>
+                <ion-icon name="checkmark" [class.seen]="seenCount(m) >= members().length - 1"></ion-icon>
+              </div>
+              <span class="status-text">{{ seenCount(m) >= members().length - 1 ? 'Seen by everyone' : seenCount(m) + '
+                seen' }}</span>
+            </div>
+            }
+          </div>
+        </div>
+        }
+      </div>
+
+      @if (!messages().length) {
+      <div class="empty-messages">
+        <ion-icon name="chatbubbles-outline" class="empty-icon"></ion-icon>
+        <h3 class="empty-title">No messages yet</h3>
+        <p class="empty-subtitle">Start the conversation below!</p>
+      </div>
+      }
+    </div>
+
+    @if (suggest().length) {
+    <div class="suggestions-container">
+      <ion-card class="suggestions-card">
+        <ion-list lines="none">
+          @for (s of suggest(); track s.id) {
+          <ion-item button detail="false" (click)="insertMention(s)" class="suggestion-item">
+            <ion-avatar slot="start" class="suggestion-avatar">
+              <img [src]="users.photo(s.id)" alt="" />
+            </ion-avatar>
+            <ion-label class="suggestion-label">{{ users.name(s.id) }}</ion-label>
+            <ion-icon name="add-outline" slot="end" class="suggestion-icon"></ion-icon>
+          </ion-item>
+          }
+        </ion-list>
+      </ion-card>
+    </div>
+    }
+  </ion-content>
+
+  <ion-footer class="chat-footer">
+    <ion-toolbar class="chat-toolbar">
+      <form class="chat-form" (ngSubmit)="send()">
+        <div class="message-input-container">
+          <ion-input [value]="draft()" name="draft" placeholder="Type your message..."
+            (ionInput)="draft.set($event.detail.value ?? ''); onInput()" clear-input="true" class="message-input-field">
+          </ion-input>
+          <ion-button type="submit" color="primary" class="send-button" [disabled]="!draft().trim()">
+            <ion-icon name="send-outline" slot="icon-only"></ion-icon>
+          </ion-button>
+        </div>
+        @if (sendError()) {
+        <ion-text color="danger" class="send-error" role="alert">
+          <ion-icon name="warning-outline" slot="start"></ion-icon>
+          {{ sendError() }}
+        </ion-text>
+        }
+      </form>
+    </ion-toolbar>
+  </ion-footer>
+</ion-page>

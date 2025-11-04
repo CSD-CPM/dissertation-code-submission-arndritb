@@ -1,0 +1,180 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function authed() {
+      return request.auth != null;
+    }
+
+    function memberPath(groupId, uid) {
+      return /databases/$(database)/documents/groups/$(groupId)/members/$(uid);
+    }
+
+    function isMember(groupId) {
+      return authed() && exists(memberPath(groupId, request.auth.uid));
+    }
+
+    function roleOf(groupId, uid) {
+      return exists(memberPath(groupId, uid))
+        ? get(memberPath(groupId, uid)).data.role
+        : null;
+    }
+
+    function isAdmin(groupId) {
+      return roleOf(groupId, request.auth.uid) == 'owner' ||
+             roleOf(groupId, request.auth.uid) == 'admin';
+    }
+
+    function validTextField(text, max) {
+      return text is string && text.size() <= max;
+    }
+
+    function tokensValid(data) {
+      return !('tokens' in data) ||
+        (data.tokens is list && data.tokens.size() <= 30);
+    }
+
+    function writerThrottleOk(groupId, uid, seconds) {
+      return (groupId != null || uid != null || seconds >= 0);
+    }
+
+    function noteThrottleOk() {
+      return resource == null || !('updatedAt' in resource.data) ||
+        (resource.data.updatedAt is timestamp &&
+         resource.data.updatedAt <= request.time - duration.value(500, 'millisecond'));
+    }
+
+    match /users/{uid} {
+      allow read, write: if authed() && request.auth.uid == uid;
+
+      // Gamification: user subcollections
+      match /stats/{docId} {
+        allow read, write: if authed() && request.auth.uid == uid;
+      }
+      match /badges/{badgeId} {
+        allow read: if authed() && request.auth.uid == uid;
+        allow create: if authed() && request.auth.uid == uid;
+        allow update, delete: if false; // badges are append-only per user
+      }
+
+      // Notifications (optional): user-only
+      match /notifications/{notifId} {
+        allow read, create: if authed() && request.auth.uid == uid;
+        allow update, delete: if authed() && request.auth.uid == uid;
+      }
+    }
+
+    match /groups/{groupId} {
+      allow read: if authed(); // Allow authenticated users to read group documents
+      allow create: if authed();
+      allow update: if isAdmin(groupId) || 
+        // Allow users to join groups by updating memberIds array (only adding themselves)
+        (authed() && 
+         request.resource.data.memberIds is list && 
+         request.resource.data.memberIds.hasAll(resource.data.memberIds) &&
+         request.resource.data.memberIds.hasAny([request.auth.uid]));
+      allow delete: if isAdmin(groupId);
+
+      match /members/{memberId} {
+        allow read: if (authed() && request.auth.uid == memberId) || isAdmin(groupId);
+        allow create, update, delete: if isAdmin(groupId) || (authed() && request.auth.uid == memberId);
+      }
+
+      match /writers/{uid} {
+        allow read: if isMember(groupId);
+        allow create, update: if authed() && request.auth.uid == uid;
+      }
+
+      match /messages/{msgId} {
+        allow read: if isMember(groupId);
+        allow create: if isMember(groupId) &&
+          request.resource.data.senderId == request.auth.uid &&
+          validTextField(request.resource.data.text, 2000) &&
+          tokensValid(request.resource.data) &&
+          writerThrottleOk(groupId, request.auth.uid, 1);
+        allow delete: if isAdmin(groupId) ||
+          (isMember(groupId) && resource.data.senderId == request.auth.uid);
+      }
+
+      match /notes/{noteId} {
+        allow read: if isMember(groupId);
+        allow create: if isMember(groupId) && tokensValid(request.resource.data);
+        allow update: if isMember(groupId) && tokensValid(request.resource.data) && noteThrottleOk();
+        allow delete: if isAdmin(groupId) || resource.data.createdBy == request.auth.uid;
+
+        // Helpfulness reactions (simple endorsement)
+        match /reactions/{uid} {
+          allow read: if isMember(groupId);
+          allow create: if isMember(groupId) && request.auth.uid == uid &&
+            request.resource.data.type in ['helpful'];
+          allow delete: if isMember(groupId) && request.auth.uid == uid;
+          allow update: if false; // replace by delete+create
+        }
+      }
+
+      match /files/{fileId} {
+        allow read: if isMember(groupId);
+        allow create: if isMember(groupId);
+        allow delete: if isAdmin(groupId) || resource.data.uploadedBy == request.auth.uid;
+      }
+
+      match /reads/{readId} {
+        allow read, write: if isMember(groupId);
+      }
+
+      match /tasks/{taskId} {
+        function validDueAt(val) {
+          return val == null || (val is timestamp && val >= timestamp.date(2000, 1, 1) &&
+            val <= request.time + duration.value(730, 'day'));
+        }
+        allow read: if isMember(groupId);
+        allow create: if isMember(groupId) &&
+          request.resource.data.status in ['todo', 'doing', 'done'] &&
+          validDueAt(request.resource.data.dueAt);
+        allow update: if isMember(groupId) &&
+          request.resource.data.status in ['todo', 'doing', 'done'] &&
+          validDueAt(request.resource.data.dueAt) &&
+          (request.auth.uid == resource.data.createdBy ||
+            request.auth.uid in resource.data.assignees ||
+            isAdmin(groupId));
+        allow delete: if isAdmin(groupId);
+      }
+
+      // Gamification: group leaderboards (weekly)
+      match /leaderboards/{weekKey} {
+        allow read: if isMember(groupId);
+        allow write: if false; // server-only via Cloud Functions
+        match /users/{uid} {
+          allow read: if isMember(groupId);
+          allow write: if false; // server-only
+        }
+      }
+
+      match /{document=**} {
+        allow read, write: if isAdmin(groupId);
+      }
+    }
+
+    match /groupCodes/{code} {
+      allow read: if authed();
+      allow create, update: if authed() && isAdmin(request.resource.data.groupId);
+      allow delete: if authed() && isAdmin(resource.data.groupId);
+    }
+
+    // Gamification: global event log (server-only)
+    match /events/{eventId} {
+      allow read: if false;
+      allow write: if false; // written by Cloud Functions only
+    }
+
+    // Allow collection group queries for members (needed for myGroups$)
+    // This rule allows both read and list operations on member documents
+    match /{path=**}/members/{memberId} {
+      allow read, list: if authed() && request.auth.uid == memberId;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,6 @@
+.notes-editor-content {
+  --background: var(--color-background);
+  --offset-top: 0;
+  --offset-bottom: 0;
+  --padding-top: 0;
+}

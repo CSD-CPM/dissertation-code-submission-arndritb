@@ -1,0 +1,42 @@
+<ion-content class="mentions-content" fullscreen>
+  <ion-card class="ion-margin">
+    <ion-card-content>
+      <ion-text color="medium">Catch up on the moments when teammates need your attention.</ion-text>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-list lines="none" class="ion-padding">
+    @for (m of hits(); track m.id) {
+    <ion-card>
+      <ion-card-header>
+        <ion-chip color="primary" outline="true">
+          <ion-label>{{ m.scope === 'group' ? 'Group' : 'DM' }} mention</ion-label>
+        </ion-chip>
+        <ion-card-subtitle class="mention-meta">
+          <ion-text color="medium">{{ users.name(m.senderId) }}</ion-text>
+          <ion-icon name="ellipse" size="small"></ion-icon>
+          <ion-text color="medium">{{ (m.createdAt?.toDate?.() || m.createdAt) | date:'short' }}</ion-text>
+        </ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-text color="dark">�{{ m.text }}�</ion-text>
+        <div class="ion-text-right ion-margin-top">
+          <ion-button fill="clear" color="primary"
+            [routerLink]="m.scope==='group' ? ['/g', m.threadId] : ['/dm', m.threadId]" [queryParams]="{ mid: m.id }">
+            Open
+            <ion-icon slot="end" name="open-outline"></ion-icon>
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+    }
+
+    @if (!hits().length) {
+    <ion-card>
+      <ion-card-content class="ion-text-center ion-text-wrap">
+        <ion-text color="medium">No mentions yet�enjoy the quiet!</ion-text>
+      </ion-card-content>
+    </ion-card>
+    }
+  </ion-list>
+</ion-content>

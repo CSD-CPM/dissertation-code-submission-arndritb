@@ -1,0 +1,17 @@
+.app-content {
+  --background: var(--ion-color-light);
+  max-width: var(--app-content-max-width);
+  margin: 0 auto;
+}
+
+ion-router-outlet {
+  display: block;
+  width: 100%;
+  min-height: calc(100vh - var(--app-navbar-height));
+}
+
+ion-content {
+  --offset-top: 0;
+  --offset-bottom: 0;
+}
+

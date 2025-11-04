@@ -1,0 +1,194 @@
+<ion-header collapse="condense">
+  <ion-toolbar>
+    <ion-title>Tasks</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="group-tasks-content" fullscreen>
+  <ion-grid fixed>
+    <ion-row>
+      <ion-col size="12">
+        <app-group-section-nav [groupId]="groupId"></app-group-section-nav>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col size="12">
+        <app-error [msg]="err"></app-error>
+        <app-spinner [show]="loading"></app-spinner>
+        <app-empty *ngIf="!loading && !err && !tasks().length" title="No tasks yet"
+          subtitle="Add a task above to get started."></app-empty>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col size="12">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>Create a task</ion-card-title>
+            <ion-card-subtitle>Plan, track, and complete work together.</ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content>
+            <form (ngSubmit)="addTask()">
+              <ion-list lines="full">
+                <ion-item>
+                  <ion-label position="stacked">Task title</ion-label>
+                  <ion-input [(ngModel)]="title" name="title" required placeholder="New task title"></ion-input>
+                </ion-item>
+                <ion-item>
+                  <ion-label position="stacked">Assignee UID (optional)</ion-label>
+                  <ion-input [(ngModel)]="assignee" name="assignee" placeholder="Assignee UID"></ion-input>
+                </ion-item>
+                <ion-item>
+                  <ion-label position="stacked">Due date</ion-label>
+                  <ion-input [(ngModel)]="due" name="due" type="date"></ion-input>
+                </ion-item>
+              </ion-list>
+              <ion-button type="submit" expand="block" class="ion-margin-top">
+                Add task
+              </ion-button>
+            </form>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col size="12">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>Progress</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-item lines="none">
+              <ion-label>{{ progress() }}% complete</ion-label>
+            </ion-item>
+            <ion-progress-bar [value]="progress()/100"></ion-progress-bar>
+            <ion-list *ngIf="myDueSoon().length" class="ion-margin-top" lines="none">
+              <ion-list-header>
+                <ion-label>Due soon (24h)</ion-label>
+              </ion-list-header>
+              @for (t of myDueSoon(); track t.id) {
+              <ion-item lines="none">
+                <ion-label>
+                  <h3>{{ t.title }}</h3>
+                  <p>{{ (t.dueAt.toDate?.() || t.dueAt) | date:'short' }}</p>
+                </ion-label>
+              </ion-item>
+              }
+            </ion-list>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col size="12" sizeLg="4">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>To do</ion-card-title>
+            <ion-badge color="light">{{ byStatus('todo').length }}</ion-badge>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-list lines="none">
+              @for (t of byStatus('todo'); track t.id) {
+              <ion-item class="task-item">
+                <ion-label>
+                  <h3>{{ t.title }}</h3>
+                  <p>Assignees: {{ displayAssignees(t) }}</p>
+                  @if (t.dueAt; as d) {
+                  <p>Due: {{ (d.toDate?.() || d) | date:'mediumDate' }}</p>
+                  }
+                  <ion-chip color="danger" *ngIf="isOverdue(t)">Overdue</ion-chip>
+                  <ion-chip color="warning" *ngIf="isDueSoon(t)">Due soon</ion-chip>
+                </ion-label>
+                <ion-input [value]="dateValue(t.dueAt)" type="date"
+                  (ionChange)="updateDue(t, $event.detail.value ?? null)" class="task-date"></ion-input>
+                <ion-buttons slot="end">
+                  <ion-button size="small" (click)="move(t, 'doing')">Start</ion-button>
+                </ion-buttons>
+              </ion-item>
+              }
+              @if (!byStatus('todo').length) {
+              <ion-item lines="none">
+                <ion-label color="medium">Nothing waiting�nice!</ion-label>
+              </ion-item>
+              }
+            </ion-list>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <ion-col size="12" sizeLg="4">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>Doing</ion-card-title>
+            <ion-badge color="light">{{ byStatus('doing').length }}</ion-badge>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-list lines="none">
+              @for (t of byStatus('doing'); track t.id) {
+              <ion-item class="task-item">
+                <ion-label>
+                  <h3>{{ t.title }}</h3>
+                  <p>Assignees: {{ displayAssignees(t) }}</p>
+                  @if (t.dueAt; as d) {
+                  <p>Due: {{ (d.toDate?.() || d) | date:'mediumDate' }}</p>
+                  }
+                  <ion-chip color="danger" *ngIf="isOverdue(t)">Overdue</ion-chip>
+                  <ion-chip color="warning" *ngIf="isDueSoon(t)">Due soon</ion-chip>
+                </ion-label>
+                <ion-input [value]="dateValue(t.dueAt)" type="date"
+                  (ionChange)="updateDue(t, $event.detail.value ?? null)" class="task-date"></ion-input>
+                <ion-buttons slot="end">
+                  <ion-button size="small" color="success" (click)="move(t, 'done')">Complete</ion-button>
+                  <ion-button size="small" fill="outline" (click)="move(t, 'todo')">Back</ion-button>
+                </ion-buttons>
+              </ion-item>
+              }
+              @if (!byStatus('doing').length) {
+              <ion-item lines="none">
+                <ion-label color="medium">Nothing in progress right now.</ion-label>
+              </ion-item>
+              }
+            </ion-list>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <ion-col size="12" sizeLg="4">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>Done</ion-card-title>
+            <ion-badge color="light">{{ byStatus('done').length }}</ion-badge>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-list lines="none">
+              @for (t of byStatus('done'); track t.id) {
+              <ion-item class="task-item">
+                <ion-label>
+                  <h3>{{ t.title }}</h3>
+                  <p>Assignees: {{ displayAssignees(t) }}</p>
+                  @if (t.dueAt; as d) {
+                  <p>Due: {{ (d.toDate?.() || d) | date:'mediumDate' }}</p>
+                  }
+                </ion-label>
+                <ion-input [value]="dateValue(t.dueAt)" type="date"
+                  (ionChange)="updateDue(t, $event.detail.value ?? null)" class="task-date"></ion-input>
+                <ion-buttons slot="end">
+                  <ion-button size="small" fill="outline" (click)="move(t, 'doing')">Reopen</ion-button>
+                </ion-buttons>
+              </ion-item>
+              }
+              @if (!byStatus('done').length) {
+              <ion-item lines="none">
+                <ion-label color="medium">Completed tasks will appear here.</ion-label>
+              </ion-item>
+              }
+            </ion-list>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

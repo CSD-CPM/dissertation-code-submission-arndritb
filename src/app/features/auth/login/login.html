@@ -1,0 +1,87 @@
+<ion-content class="login-content" [scrollY]="false" [fullscreen]="false">
+  <div class="auth-background">
+    <div class="auth-pattern"></div>
+  </div>
+
+  <ion-grid class="login-grid ion-justify-content-center ion-align-items-center">
+    <ion-row class="ion-justify-content-center ion-align-items-center login-row">
+      <ion-col size="12" sizeMd="8" sizeLg="6" sizeXl="4">
+        <ion-card class="auth-card slide-up">
+          <ion-card-header class="auth-header">
+            <div class="auth-logo">
+              <ion-chip color="primary" class="logo-chip">
+                <ion-label>CL</ion-label>
+              </ion-chip>
+            </div>
+            <ion-card-title class="auth-title">Welcome Back</ion-card-title>
+            <ion-card-subtitle class="auth-subtitle">Sign in to continue your learning journey</ion-card-subtitle>
+          </ion-card-header>
+
+          <ion-card-content class="auth-content">
+            <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="auth-form">
+              <ion-list lines="none" class="auth-inputs">
+                <ion-item class="auth-input-item">
+                  <ion-label position="stacked" class="input-label">Email Address</ion-label>
+                  <ion-input id="email" type="email" autocomplete="username" formControlName="email" fill="outline"
+                    placeholder="Enter your email" class="auth-input">
+                  </ion-input>
+                </ion-item>
+
+                @if (submitted && form.controls.email.invalid) {
+                <ion-text color="danger" class="error-message">
+                  <ion-icon name="alert-circle-outline" slot="start"></ion-icon>
+                  Please enter a valid email address
+                </ion-text>
+                }
+
+                <ion-item class="auth-input-item">
+                  <ion-label position="stacked" class="input-label">Password</ion-label>
+                  <ion-input id="password" type="password" autocomplete="current-password" formControlName="password"
+                    fill="outline" placeholder="Enter your password" class="auth-input">
+                  </ion-input>
+                </ion-item>
+
+                @if (submitted && form.controls.password.invalid) {
+                <ion-text color="danger" class="error-message">
+                  <ion-icon name="alert-circle-outline" slot="start"></ion-icon>
+                  Password must be at least 6 characters
+                </ion-text>
+                }
+              </ion-list>
+
+              <ion-button type="submit" expand="block" class="auth-submit-button"
+                [disabled]="loading() || form.invalid">
+                @if (!loading()) {
+                <ion-icon name="log-in-outline" slot="start"></ion-icon>
+                Sign In
+                } @else {
+                <ion-spinner name="crescent" class="auth-spinner"></ion-spinner>
+                <span class="ion-margin-start">Signing in...</span>
+                }
+              </ion-button>
+
+              <div class="auth-links">
+                <ion-button routerLink="/registration" fill="clear" class="auth-link-button">
+                  <ion-icon name="person-add-outline" slot="start"></ion-icon>
+                  Create new account
+                </ion-button>
+
+                <ion-button routerLink="/forgot" fill="clear" class="auth-link-button">
+                  <ion-icon name="key-outline" slot="start"></ion-icon>
+                  Forgot password?
+                </ion-button>
+              </div>
+
+              @if (err()) {
+              <ion-text color="danger" class="auth-error">
+                <ion-icon name="warning-outline" slot="start"></ion-icon>
+                {{ err() }}
+              </ion-text>
+              }
+            </form>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

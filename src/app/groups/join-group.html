@@ -1,0 +1,75 @@
+<ion-page>
+  <ion-header collapse="condense">
+    <ion-toolbar class="join-group-header">
+      <ion-buttons slot="start">
+        <ion-back-button defaultHref="/p/groups"></ion-back-button>
+      </ion-buttons>
+      <ion-title class="page-title">Join Group</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content class="join-group-content" fullscreen>
+    <div class="content-wrapper">
+      <ion-card class="join-group-card">
+        <ion-card-header class="join-group-card-header">
+          <div class="header-icon">
+            <ion-icon name="link-outline" class="header-icon-svg"></ion-icon>
+          </div>
+          <ion-card-title class="card-title">Join a Workspace</ion-card-title>
+          <ion-card-subtitle class="card-subtitle">
+            Use a group ID or invite code to join an existing collaborative workspace.
+          </ion-card-subtitle>
+        </ion-card-header>
+
+        <ion-card-content class="join-group-card-content">
+          <form (ngSubmit)="join()" class="join-group-form">
+            <div class="form-section">
+              <ion-item class="form-input-item">
+                <ion-label position="stacked" class="input-label">Group ID</ion-label>
+                <ion-input id="join-group-id" [(ngModel)]="groupId" name="groupId"
+                  placeholder="Enter a group ID (optional)" clear-input="true" fill="outline" class="form-input">
+                </ion-input>
+              </ion-item>
+            </div>
+
+            <div class="divider-section">
+              <div class="divider-line"></div>
+              <span class="divider-text">OR</span>
+              <div class="divider-line"></div>
+            </div>
+
+            <div class="form-section">
+              <ion-item class="form-input-item">
+                <ion-label position="stacked" class="input-label">Invite Code</ion-label>
+                <ion-input id="join-invite-code" [(ngModel)]="code" name="code" placeholder="Paste your invite code"
+                  clear-input="true" fill="outline" class="form-input">
+                </ion-input>
+              </ion-item>
+            </div>
+
+            <div class="form-info">
+              <ion-icon name="information-circle-outline" class="info-icon"></ion-icon>
+              <p class="info-text">You need either a group ID or invite code to join a workspace.</p>
+            </div>
+
+            <ion-button type="submit" expand="block" class="join-button"
+              [disabled]="loading || (!groupId.trim() && !code.trim())">
+              <ion-icon name="enter-outline" slot="start" *ngIf="!loading"></ion-icon>
+              <ion-spinner name="crescent" *ngIf="loading"></ion-spinner>
+              {{ loading ? 'Joining...' : 'Join Group' }}
+            </ion-button>
+
+            <app-spinner [show]="loading"></app-spinner>
+
+            @if (err) {
+            <div class="error-message">
+              <ion-icon name="alert-circle-outline" class="error-icon"></ion-icon>
+              <span class="error-text">{{ err }}</span>
+            </div>
+            }
+          </form>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </ion-content>
+</ion-page>

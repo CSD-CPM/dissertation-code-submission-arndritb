@@ -1,0 +1,95 @@
+<ion-header collapse="condense">
+  <ion-toolbar class="notes-header">
+    <ion-title class="page-title">Notes</ion-title>
+    <ion-chip slot="end" color="secondary" class="notes-count-chip" *ngIf="filtered().length">
+      <ion-icon name="document-text-outline" slot="start"></ion-icon>
+      <ion-label>{{ filtered().length }}</ion-label>
+    </ion-chip>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="notes-content" fullscreen>
+  <div class="content-wrapper">
+    <div class="notes-nav-section">
+      <app-group-section-nav [groupId]="groupId"></app-group-section-nav>
+    </div>
+
+    <div class="notes-actions-section">
+      <ion-card class="search-card">
+        <ion-card-content class="search-content">
+          <div class="search-container">
+            <ion-searchbar [value]="q()" placeholder="Search notes..." show-clear-button="focus"
+              (ionInput)="onSearchInput($event.detail.value ?? '')" (ionClear)="onSearchInput('')"
+              class="notes-searchbar">
+            </ion-searchbar>
+            <ion-button color="primary" class="create-note-button" (click)="createNote()">
+              <ion-icon name="add-outline" slot="start"></ion-icon>
+              New Note
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <div class="notes-status-section">
+      <app-error [msg]="err"></app-error>
+      <app-spinner [show]="loading"></app-spinner>
+      <app-empty *ngIf="!loading && !err && !filtered().length" [title]="emptyTitle()" [subtitle]="emptySubtitle()">
+      </app-empty>
+    </div>
+
+    @if (!err && filtered().length) {
+    <div class="notes-grid">
+      @for (n of filtered(); track n.id) {
+      <ion-card class="note-card fade-in" button (click)="open(n.id)">
+        <ion-card-content class="note-card-content">
+          <div class="note-header">
+            <div class="note-info">
+              <h3 class="note-title">{{ n.title || 'Untitled note' }}</h3>
+              @if (displayUpdatedAt(n)) {
+              <p class="note-updated">Updated {{ displayUpdatedAt(n) | date:'medium' }}</p>
+              }
+            </div>
+            <div class="note-status">
+              @if (n.deletedAt) {
+              <ion-chip color="danger" class="status-chip">
+                <ion-icon name="trash-outline" slot="start"></ion-icon>
+                <ion-label>Trashed</ion-label>
+              </ion-chip>
+              } @else {
+              <ion-chip color="success" class="status-chip">
+                <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+                <ion-label>Active</ion-label>
+              </ion-chip>
+              }
+            </div>
+          </div>
+
+          <div class="note-actions">
+            <ion-button fill="clear" color="primary" class="note-action-button"
+              (click)="open(n.id); $event.stopPropagation()">
+              <ion-icon name="open-outline" slot="start"></ion-icon>
+              Open
+            </ion-button>
+
+            @if (!n.deletedAt) {
+            <ion-button fill="clear" color="warning" class="note-action-button"
+              (click)="softDelete(n.id); $event.stopPropagation()">
+              <ion-icon name="trash-outline" slot="start"></ion-icon>
+              Trash
+            </ion-button>
+            } @else {
+            <ion-button fill="clear" color="success" class="note-action-button"
+              (click)="restore(n.id); $event.stopPropagation()">
+              <ion-icon name="refresh-outline" slot="start"></ion-icon>
+              Restore
+            </ion-button>
+            }
+          </div>
+        </ion-card-content>
+      </ion-card>
+      }
+    </div>
+    }
+  </div>
+</ion-content>

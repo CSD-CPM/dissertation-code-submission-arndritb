@@ -1,0 +1,69 @@
+<ion-content class="registration-content" [scrollY]="false" [fullscreen]="false">
+  <div class="auth-background">
+    <div class="auth-pattern"></div>
+  </div>
+
+  <ion-grid class="registration-grid ion-justify-content-center ion-align-items-center">
+    <ion-row class="ion-justify-content-center ion-align-items-center registration-row">
+      <ion-col size="12" sizeMd="8" sizeLg="6" sizeXl="4">
+        <ion-card class="auth-card slide-up">
+          <ion-card-header class="auth-header">
+            <div class="auth-logo">
+              <ion-chip color="secondary" class="logo-chip">
+                <ion-label>CL</ion-label>
+              </ion-chip>
+            </div>
+            <ion-card-title class="auth-title">Join the Community</ion-card-title>
+            <ion-card-subtitle class="auth-subtitle">Create your account and start collaborating with
+              peers</ion-card-subtitle>
+          </ion-card-header>
+
+          <ion-card-content class="auth-content">
+            <form (ngSubmit)="submit()" novalidate class="auth-form">
+              <ion-list lines="none" class="auth-inputs">
+                <ion-item class="auth-input-item">
+                  <ion-label position="stacked" class="input-label">Email Address</ion-label>
+                  <ion-input id="email" [(ngModel)]="email" name="email" type="email" required autocomplete="username"
+                    fill="outline" placeholder="Enter your email" class="auth-input">
+                  </ion-input>
+                </ion-item>
+
+                <ion-item class="auth-input-item">
+                  <ion-label position="stacked" class="input-label">Password</ion-label>
+                  <ion-input id="password" [(ngModel)]="password" name="password" type="password" required minlength="6"
+                    autocomplete="new-password" fill="outline" placeholder="Create a secure password"
+                    class="auth-input">
+                  </ion-input>
+                </ion-item>
+              </ion-list>
+
+              <ion-button type="submit" expand="block" class="auth-submit-button" [disabled]="loading()">
+                @if (!loading()) {
+                <ion-icon name="person-add-outline" slot="start"></ion-icon>
+                Create Account
+                } @else {
+                <ion-spinner name="crescent" class="auth-spinner"></ion-spinner>
+                <span class="ion-margin-start">Creating account...</span>
+                }
+              </ion-button>
+
+              <div class="auth-links">
+                <ion-button routerLink="/login" fill="clear" class="auth-link-button">
+                  <ion-icon name="log-in-outline" slot="start"></ion-icon>
+                  Already have an account? Sign in
+                </ion-button>
+              </div>
+
+              @if (err) {
+              <ion-text color="danger" class="auth-error">
+                <ion-icon name="warning-outline" slot="start"></ion-icon>
+                {{ err }}
+              </ion-text>
+              }
+            </form>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

@@ -1,0 +1,63 @@
+<ion-page>
+  <ion-header collapse="condense">
+    <ion-toolbar class="groups-header">
+      <ion-title class="page-title">My Groups</ion-title>
+      <ion-chip slot="end" color="primary" class="user-chip">
+        <ion-icon name="person-outline" slot="start"></ion-icon>
+        <ion-label>{{ me()?.uid }}</ion-label>
+      </ion-chip>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content class="groups-content" fullscreen>
+    <div class="content-wrapper">
+      <div class="welcome-section">
+        <h1 class="welcome-title">Your Workspaces</h1>
+        <p class="welcome-subtitle">Pick a space to jump into conversations and tasks.</p>
+
+        <div class="welcome-actions">
+          <ion-button [routerLink]="['/', 'p', 'groups', 'create']" fill="solid" color="primary" class="action-button">
+            <ion-icon name="add-outline" slot="start"></ion-icon>
+            Create Group
+          </ion-button>
+          <ion-button [routerLink]="['/', 'p', 'groups', 'join']" fill="outline" color="primary" class="action-button">
+            <ion-icon name="people-outline" slot="start"></ion-icon>
+            Join Group
+          </ion-button>
+        </div>
+      </div>
+
+      <app-error [msg]="err()"></app-error>
+      <app-spinner [show]="loading()"></app-spinner>
+      <app-empty *ngIf="!loading() && !err() && !groups().length" title="No groups yet"
+        subtitle="Create or join a group to get started with collaborative learning"></app-empty>
+
+      @if (!err() && groups().length) {
+      <div class="groups-grid">
+        @for (g of groups(); track g.id) {
+        <ion-card class="group-card fade-in" button (click)="open(g.id)">
+          <ion-card-content class="group-card-content">
+            <div class="group-header">
+              <div class="group-info">
+                <h3 class="group-name">{{ g.name }}</h3>
+                <p class="group-description">{{ g.lastMessage || 'No messages yet' }}</p>
+              </div>
+              <div class="group-actions">
+                <ion-icon name="chevron-forward-outline" class="group-arrow"></ion-icon>
+              </div>
+            </div>
+
+            <div class="group-stats">
+              <ion-chip color="light" class="group-stat-chip">
+                <ion-icon name="people-outline" slot="start"></ion-icon>
+                <ion-label>Active</ion-label>
+              </ion-chip>
+            </div>
+          </ion-card-content>
+        </ion-card>
+        }
+      </div>
+      }
+    </div>
+  </ion-content>
+</ion-page>

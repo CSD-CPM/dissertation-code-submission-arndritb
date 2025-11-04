@@ -1,0 +1,594 @@
+@use "sass:map";
+
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import "quill/dist/quill.snow.css";
+
+
+:root {
+  --ion-color-primary: #3b82f6;
+  --ion-color-primary-rgb: 59, 130, 246;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #3472d8;
+  --ion-color-primary-tint: #4f8ff7;
+
+  --ion-color-secondary: #8b5cf6;
+  --ion-color-secondary-rgb: 139, 92, 246;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #7a51d8;
+  --ion-color-secondary-tint: #976cf7;
+
+  --ion-color-tertiary: #10b981;
+  --ion-color-tertiary-rgb: 16, 185, 129;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #0ea471;
+  --ion-color-tertiary-tint: #28c091;
+
+  --ion-color-success: #10b981;
+  --ion-color-success-rgb: 16, 185, 129;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #0ea471;
+  --ion-color-success-tint: #28c091;
+
+  --ion-color-warning: #f59e0b;
+  --ion-color-warning-rgb: 245, 158, 11;
+  --ion-color-warning-contrast: #ffffff;
+  --ion-color-warning-contrast-rgb: 255, 255, 255;
+  --ion-color-warning-shade: #d8850a;
+  --ion-color-warning-tint: #f6a824;
+
+  --ion-color-danger: #ef4444;
+  --ion-color-danger-rgb: 239, 68, 68;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #d23c3c;
+  --ion-color-danger-tint: #f15757;
+
+  --ion-color-medium: #6b7280;
+  --ion-color-medium-rgb: 107, 114, 128;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: #5e636e;
+  --ion-color-medium-tint: #7a7f8a;
+
+  --ion-color-light: #f8fafc;
+  --ion-color-light-rgb: 248, 250, 252;
+  --ion-color-light-contrast: #1f2937;
+  --ion-color-light-contrast-rgb: 31, 41, 55;
+  --ion-color-light-shade: #dadce0;
+  --ion-color-light-tint: #f9fbfc;
+
+  --ion-color-dark: #1f2937;
+  --ion-color-dark-rgb: 31, 41, 55;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255, 255, 255;
+  --ion-color-dark-shade: #1b232e;
+  --ion-color-dark-tint: #353e4b;
+
+  --color-primary: var(--ion-color-primary);
+  --color-secondary: var(--ion-color-secondary);
+  --color-success: var(--ion-color-success);
+  --color-warning: var(--ion-color-warning);
+  --color-danger: var(--ion-color-danger);
+  --color-info: #3b82f6;
+  --color-accent: var(--ion-color-secondary);
+  
+  --color-surface: #ffffff;
+  --color-background: var(--ion-color-light);
+  
+  --color-text: var(--ion-color-dark);
+  --color-text-muted: var(--ion-color-medium);
+  
+  --color-border: #e5e7eb;
+  --color-focus: rgba(59, 130, 246, 0.3);
+  
+  --shadow-soft: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --shadow-medium: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-large: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  --app-navbar-height: 64px;
+  --app-sidebar-width: 280px;
+  --app-content-max-width: 1200px;
+  --app-border-radius: var(--radius-lg);
+  --app-border-radius-sm: var(--radius-sm);
+  --app-border-radius-lg: var(--radius-xl);
+  --app-shadow: var(--shadow-medium);
+  --app-shadow-lg: var(--shadow-large);
+  --app-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+  --app-spacing-xs: 4px;
+  --app-spacing-sm: 8px;
+  --app-spacing-md: 16px;
+  --app-spacing-lg: 24px;
+  --app-spacing-xl: 32px;
+  --app-spacing-2xl: 48px;
+
+  --app-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --app-font-family-mono: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+}
+
+
+$breakpoints: (
+  smallMobile: 320px,
+  mobile: 480px,
+  tablet: 768px,
+  laptop: 1024px,
+  desktop: 1280px,
+  largeDesktop: 1920px,
+  wideScreen: 2560px,
+  ultraWideScreen: 3440px,
+);
+
+$content-paddings: (
+  smallMobile: 16px,
+  mobile: 16px,
+  tablet: 24px,
+  laptop: 48px,
+  desktop: 100px,
+  largeDesktop: 240px,
+  wideScreen: 560px,
+  ultraWideScreen: 1000px,
+);
+
+@mixin breakpoint($point) {
+  @if map.has-key($breakpoints, $point) {
+    @media (min-width: map.get($breakpoints, $point)) { @content; }
+  } @else {
+    @warn "Couldn't find breakpoint '#{$point}' in \$breakpoints.";
+  }
+}
+
+
+ion-app {
+  font-family: var(--app-font-family);
+  --background: var(--ion-color-light);
+}
+
+ion-content {
+  --background: var(--ion-color-light);
+  --color: var(--ion-color-dark);
+}
+
+ion-header {
+  ion-toolbar {
+    --background: rgba(255, 255, 255, 0.95);
+    --color: var(--ion-color-dark);
+    --border-color: rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: var(--app-shadow);
+  }
+}
+
+ion-card {
+  --background: var(--color-surface);
+  --color: var(--color-text);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--color-border);
+  margin: var(--app-spacing-md);
+  
+  ion-card-header {
+    padding: var(--app-spacing-lg);
+    padding-bottom: var(--app-spacing-md);
+    
+    ion-card-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--color-text);
+      margin-bottom: var(--app-spacing-xs);
+    }
+    
+    ion-card-subtitle {
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+      font-weight: 400;
+    }
+  }
+  
+  ion-card-content {
+    padding: var(--app-spacing-lg);
+    padding-top: 0;
+  }
+}
+
+ion-button {
+  --border-radius: var(--radius-lg);
+  font-weight: 500;
+  text-transform: none;
+  transition: all 0.2s ease;
+  
+  &.ion-color-primary {
+    --background: var(--color-primary);
+    --color: white;
+    --background-hover: color-mix(in srgb, var(--color-primary) 85%, black);
+    --background-activated: color-mix(in srgb, var(--color-primary) 90%, black);
+    
+    &:focus-visible {
+      outline: 2px solid var(--color-focus);
+      outline-offset: 2px;
+    }
+  }
+  
+  &.ion-color-secondary {
+    --background: var(--color-secondary);
+    --color: white;
+    --background-hover: color-mix(in srgb, var(--color-secondary) 85%, black);
+    --background-activated: color-mix(in srgb, var(--color-secondary) 90%, black);
+    
+    &:focus-visible {
+      outline: 2px solid var(--color-focus);
+      outline-offset: 2px;
+    }
+  }
+  
+  &[fill="outline"] {
+    --background: transparent;
+    --border-color: var(--color-primary);
+    --color: var(--color-primary);
+    
+    &:hover:not([disabled]) {
+      --background: var(--color-primary);
+      --color: white;
+    }
+    
+    &:focus-visible {
+      outline: 2px solid var(--color-focus);
+      outline-offset: 2px;
+    }
+  }
+  
+  &[color="danger"] {
+    --background: var(--color-danger);
+    --color: white;
+    --background-hover: color-mix(in srgb, var(--color-danger) 85%, black);
+    --background-activated: color-mix(in srgb, var(--color-danger) 90%, black);
+  }
+}
+
+ion-input, ion-textarea {
+  --background: var(--color-surface);
+  --color: var(--color-text);
+  --border-color: var(--color-border);
+  --border-radius: var(--radius-lg);
+  --padding-start: var(--app-spacing-md);
+  --padding-end: var(--app-spacing-md);
+  --padding-top: var(--app-spacing-md);
+  --padding-bottom: var(--app-spacing-md);
+  transition: all 0.2s ease;
+  
+  &:focus-within {
+    --border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-focus);
+  }
+  
+  &::placeholder {
+    color: var(--color-text-muted);
+  }
+}
+
+ion-list {
+  background: transparent;
+  
+  ion-item {
+    --background: var(--color-surface);
+    --border-color: var(--color-border);
+    --padding-start: var(--app-spacing-lg);
+    --padding-end: var(--app-spacing-lg);
+    --min-height: 56px;
+    
+    ion-label {
+      color: var(--color-text);
+      
+      h2, h3 {
+        font-weight: 500;
+        color: var(--color-text);
+      }
+      
+      p {
+        color: var(--color-text-muted);
+        font-size: 0.875rem;
+      }
+    }
+  }
+}
+
+ion-chip {
+  --background: #EEF2FF;
+  --color: #3730A3;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  
+  &[color="success"] {
+    --background: var(--color-success);
+    --color: white;
+  }
+  
+  &[color="warning"] {
+    --background: var(--color-warning);
+    --color: white;
+  }
+  
+  &[color="danger"] {
+    --background: var(--color-danger);
+    --color: white;
+  }
+  
+  &[color="primary"] {
+    --background: var(--color-primary);
+    --color: white;
+  }
+}
+
+ion-avatar {
+  --border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+ion-searchbar {
+  --background: var(--color-surface);
+  --border-radius: var(--radius-lg);
+  --box-shadow: none;
+  --color: var(--color-text);
+  --icon-color: var(--color-text-muted);
+  --placeholder-color: var(--color-text-muted);
+  --border-color: var(--color-border);
+  
+  &:focus-within {
+    --border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-focus);
+  }
+}
+
+ion-toast {
+  --background: var(--color-surface);
+  --color: var(--color-text);
+  --border-radius: var(--radius-lg);
+  --box-shadow: var(--shadow-medium);
+  
+  &.toast-success {
+    --background: var(--color-success);
+    --color: white;
+  }
+  
+  &.toast-warning {
+    --background: var(--color-warning);
+    --color: white;
+  }
+  
+  &.toast-danger {
+    --background: var(--color-danger);
+    --color: white;
+  }
+  
+  &.toast-info {
+    --background: var(--color-info);
+    --color: white;
+  }
+}
+
+.alert {
+  --background: var(--color-surface);
+  --color: var(--color-text);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-medium);
+  border: 1px solid var(--color-border);
+  
+  &.alert-success {
+    --background: color-mix(in srgb, var(--color-success) 10%, transparent);
+    border-left: 4px solid var(--color-success);
+    color: var(--color-success);
+  }
+  
+  &.alert-warning {
+    --background: color-mix(in srgb, var(--color-warning) 10%, transparent);
+    border-left: 4px solid var(--color-warning);
+    color: var(--color-warning);
+  }
+  
+  &.alert-danger {
+    --background: color-mix(in srgb, var(--color-danger) 10%, transparent);
+    border-left: 4px solid var(--color-danger);
+    color: var(--color-danger);
+  }
+  
+  &.alert-info {
+    --background: color-mix(in srgb, var(--color-info) 10%, transparent);
+    border-left: 4px solid var(--color-info);
+    color: var(--color-info);
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: var(--app-spacing-2xl);
+  
+  .empty-state-icon {
+    font-size: 4rem;
+    color: var(--color-text-muted);
+    margin-bottom: var(--app-spacing-lg);
+  }
+  
+  .empty-state-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: var(--app-spacing-md);
+  }
+  
+  .empty-state-description {
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    margin-bottom: var(--app-spacing-xl);
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+  }
+  
+  .empty-state-cta {
+    --background: var(--color-accent);
+    --color: white;
+    --border-radius: var(--radius-lg);
+    font-weight: 600;
+    transition: all 0.2s ease;
+    
+    &:hover:not([disabled]) {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-medium);
+    }
+  }
+}
+
+
+.content {
+  display: flex;
+  flex-direction: column;
+  margin: auto;
+  padding: 40px;
+  box-sizing: border-box;
+  max-width: var(--app-content-max-width);
+
+  @each $label, $breakpoint in $breakpoints {
+    @media (min-width: $breakpoint) {
+      padding-left: map.get($content-paddings, $label);
+      padding-right: map.get($content-paddings, $label);
+    }
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mobile-only {
+  display: block;
+  
+  @include breakpoint(tablet) {
+    display: none;
+  }
+}
+
+.tablet-up {
+  display: none;
+  
+  @include breakpoint(tablet) {
+    display: block;
+  }
+}
+
+.desktop-only {
+  display: none;
+  
+  @include breakpoint(laptop) {
+    display: block;
+  }
+}
+
+
+.ios {
+  ion-header ion-toolbar {
+    --background: rgba(255, 255, 255, 0.9);
+  }
+  
+  ion-card {
+    border-radius: 16px;
+  }
+  
+  ion-button {
+    --border-radius: 12px;
+  }
+}
+
+.md {
+  ion-header ion-toolbar {
+    --background: rgba(255, 255, 255, 0.95);
+  }
+  
+  ion-card {
+    border-radius: 8px;
+  }
+  
+  ion-button {
+    --border-radius: 6px;
+  }
+}
+
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ion-color-light: #1f2937;
+    --ion-color-light-rgb: 31, 41, 55;
+    --ion-color-light-contrast: #f9fafb;
+    --ion-color-light-contrast-rgb: 249, 250, 251;
+    --ion-color-light-shade: #1b232e;
+    --ion-color-light-tint: #353e4b;
+    
+    --ion-color-dark: #f9fafb;
+    --ion-color-dark-rgb: 249, 250, 251;
+    --ion-color-dark-contrast: #1f2937;
+    --ion-color-dark-contrast-rgb: 31, 41, 55;
+    --ion-color-dark-shade: #dbdcdc;
+    --ion-color-dark-tint: #fafbfb;
+    
+    --color-surface: #374151;
+    --color-background: #1f2937;
+    --color-text: #f9fafb;
+    --color-text-muted: #9ca3af;
+    --color-border: #4b5563;
+    --color-focus: rgba(59, 130, 246, 0.4);
+  }
+  
+  ion-card {
+    --background: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
+  
+  ion-header ion-toolbar {
+    --background: rgba(31, 41, 55, 0.95);
+    --border-color: var(--color-border);
+  }
+}
+
+

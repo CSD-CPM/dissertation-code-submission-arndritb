@@ -1,0 +1,25 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function authed() { return request.auth != null; }
+
+    match /groups/{groupId}/{allPaths=**} {
+      allow read: if authed();
+      allow write: if authed()
+        && request.resource.size < 10 * 1024 * 1024
+        && (
+          request.resource.contentType.matches('image/(png|jpeg|gif)') ||
+          request.resource.contentType == 'application/pdf' ||
+          request.resource.contentType == 'text/plain'
+        );
+    }
+
+    match /avatars/{uid}/{allPaths=**} {
+      allow read: if authed();
+      allow write: if authed()
+        && request.auth.uid == uid
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+  }
+}

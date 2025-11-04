@@ -1,0 +1,159 @@
+<ion-toolbar class="navbar-toolbar">
+    <ion-buttons slot="start">
+        <ion-button [routerLink]="isLoggedIn() && isEmailVerified() ? nav.dashboard : ['/']" fill="clear"
+            class="brand-button">
+            <ion-chip color="primary" class="brand-chip">
+                <ion-label>CL</ion-label>
+            </ion-chip>
+            <span class="brand-text">Collab Learning</span>
+        </ion-button>
+    </ion-buttons>
+
+    <ion-buttons slot="end" class="nav-links desktop-only" *ngIf="isLoggedIn() && isEmailVerified()">
+        <ion-button [routerLink]="nav.dashboard" fill="clear" class="nav-link">
+            <ion-icon name="home-outline" slot="start"></ion-icon>
+            Dashboard
+        </ion-button>
+        <ion-button [routerLink]="nav.groups" fill="clear" class="nav-link">
+            <ion-icon name="people-outline" slot="start"></ion-icon>
+            Groups
+        </ion-button>
+        <ion-button [routerLink]="nav.dms" fill="clear" class="nav-link">
+            <ion-icon name="chatbubbles-outline" slot="start"></ion-icon>
+            Messages
+        </ion-button>
+        <ion-button [routerLink]="nav.mentions" fill="clear" class="nav-link">
+            <ion-icon name="notifications-outline" slot="start"></ion-icon>
+            Mentions
+        </ion-button>
+
+        <ion-chip *ngIf="stats() as s" color="secondary" class="stats-chip">
+            <ion-icon name="trophy-outline" slot="start"></ion-icon>
+            <ion-label>Lvl {{s.level}} · {{s.xp}} XP · 🔥 {{s.streak}}</ion-label>
+        </ion-chip>
+
+        <ion-button [routerLink]="nav.profile" fill="clear" class="profile-button">
+            <ion-avatar slot="icon-only" class="user-avatar">
+                <img [src]="currentUser()?.photoURL || '/assets/default-avatar.png'"
+                    [alt]="currentUser()?.displayName || 'User'">
+            </ion-avatar>
+        </ion-button>
+
+        <ion-button (click)="logout()" fill="outline" color="medium" class="logout-button">
+            <ion-icon name="log-out-outline" slot="start"></ion-icon>
+            Logout
+        </ion-button>
+    </ion-buttons>
+
+    <ion-buttons slot="end" class="nav-links desktop-only" *ngIf="isLoggedIn() && !isEmailVerified()">
+        <ion-button [routerLink]="nav.verify" color="warning" class="verify-button">
+            <ion-icon name="mail-outline" slot="start"></ion-icon>
+            Verify Email
+        </ion-button>
+        <ion-button (click)="logout()" fill="outline" color="medium" class="logout-button">
+            <ion-icon name="log-out-outline" slot="start"></ion-icon>
+            Logout
+        </ion-button>
+    </ion-buttons>
+
+    <ion-buttons slot="end" class="nav-links desktop-only" *ngIf="!isLoggedIn()">
+        <ion-button routerLink="/" fill="clear" class="nav-link">
+            <ion-icon name="home-outline" slot="start"></ion-icon>
+            Home
+        </ion-button>
+        <ion-button routerLink="/about" fill="clear" class="nav-link">
+            <ion-icon name="information-circle-outline" slot="start"></ion-icon>
+            About
+        </ion-button>
+        <ion-button routerLink="/contact" fill="clear" class="nav-link">
+            <ion-icon name="mail-outline" slot="start"></ion-icon>
+            Contact
+        </ion-button>
+        <ion-button [routerLink]="nav.login" fill="clear" class="nav-link">
+            <ion-icon name="log-in-outline" slot="start"></ion-icon>
+            Login
+        </ion-button>
+        <ion-button [routerLink]="nav.registration" color="primary" class="register-button">
+            <ion-icon name="person-add-outline" slot="start"></ion-icon>
+            Register
+        </ion-button>
+    </ion-buttons>
+
+    <ion-buttons slot="end" class="mobile-only">
+        <ion-button fill="clear" (click)="toggleMenu()" aria-label="Toggle menu" class="menu-toggle">
+            <ion-icon slot="icon-only" [name]="isOpen() ? 'close' : 'menu'"></ion-icon>
+        </ion-button>
+    </ion-buttons>
+</ion-toolbar>
+
+<ion-list *ngIf="isOpen() && isLoggedIn() && isEmailVerified()" lines="none" class="mobile-menu fade-in">
+    <ion-item button [routerLink]="nav.dashboard" (click)="toggleMenu()" class="mobile-menu-item">
+        <ion-icon name="home-outline" slot="start" class="menu-icon"></ion-icon>
+        <ion-label>Dashboard</ion-label>
+    </ion-item>
+    <ion-item button [routerLink]="nav.groups" (click)="toggleMenu()" class="mobile-menu-item">
+        <ion-icon name="people-outline" slot="start" class="menu-icon"></ion-icon>
+        <ion-label>Groups</ion-label>
+    </ion-item>
+    <ion-item button [routerLink]="nav.dms" (click)="toggleMenu()" class="mobile-menu-item">
+        <ion-icon name="chatbubbles-outline" slot="start" class="menu-icon"></ion-icon>
+        <ion-label>Messages</ion-label>
+    </ion-item>
+    <ion-item button [routerLink]="nav.mentions" (click)="toggleMenu()" class="mobile-menu-item">
+        <ion-icon name="notifications-outline" slot="start" class="menu-icon"></ion-icon>
+        <ion-label>Mentions</ion-label>
+    </ion-item>
+
+    <ion-item *ngIf="stats() as s" class="mobile-menu-item stats-item">
+        <ion-icon name="trophy-outline" slot="start" class="menu-icon"></ion-icon>
+        <ion-label>Lvl {{s.level}} · {{s.xp}} XP · 🔥 {{s.streak}}</ion-label>
+    </ion-item>
+
+    <ion-item button [routerLink]="nav.profile" (click)="toggleMenu()" class="mobile-menu-item">
+        <ion-avatar slot="start" class="user-avatar">
+            <img [src]="currentUser()?.photoURL || '/assets/default-avatar.png'"
+                [alt]="currentUser()?.displayName || 'User'">
+        </ion-avatar>
+        <ion-label>Profile</ion-label>
+    </ion-item>
+
+    <ion-item button (click)="logout(); toggleMenu()" class="mobile-menu-item logout-item">
+        <ion-icon name="log-out-outline" slot="start" class="menu-icon"></ion-icon>
+        <ion-label>Logout</ion-label>
+    </ion-item>
+</ion-list>
+
+<ion-list *ngIf="isOpen() && isLoggedIn() && !isEmailVerified()" lines="none" class="mobile-menu fade-in">
+    <ion-item button [routerLink]="nav.verify" (click)="toggleMenu()" class="mobile-menu-item">
+        <ion-icon name="mail-outline" slot="start" class="menu-icon"></ion-icon>
+        <ion-label>Verify Email</ion-label>
+    </ion-item>
+
+    <ion-item button (click)="logout(); toggleMenu()" class="mobile-menu-item logout-item">
+        <ion-icon name="log-out-outline" slot="start" class="menu-icon"></ion-icon>
+        <ion-label>Logout</ion-label>
+    </ion-item>
+</ion-list>
+
+<ion-list *ngIf="isOpen() && !isLoggedIn()" lines="none" class="mobile-menu fade-in">
+    <ion-item button routerLink="/" (click)="toggleMenu()" class="mobile-menu-item">
+        <ion-icon name="home-outline" slot="start" class="menu-icon"></ion-icon>
+        <ion-label>Home</ion-label>
+    </ion-item>
+    <ion-item button routerLink="/about" (click)="toggleMenu()" class="mobile-menu-item">
+        <ion-icon name="information-circle-outline" slot="start" class="menu-icon"></ion-icon>
+        <ion-label>About</ion-label>
+    </ion-item>
+    <ion-item button routerLink="/contact" (click)="toggleMenu()" class="mobile-menu-item">
+        <ion-icon name="mail-outline" slot="start" class="menu-icon"></ion-icon>
+        <ion-label>Contact</ion-label>
+    </ion-item>
+    <ion-item button [routerLink]="nav.login" (click)="toggleMenu()" class="mobile-menu-item">
+        <ion-icon name="log-in-outline" slot="start" class="menu-icon"></ion-icon>
+        <ion-label>Login</ion-label>
+    </ion-item>
+    <ion-item button [routerLink]="nav.registration" (click)="toggleMenu()" class="mobile-menu-item register-item">
+        <ion-icon name="person-add-outline" slot="start" class="menu-icon"></ion-icon>
+        <ion-label>Register</ion-label>
+    </ion-item>
+</ion-list>

@@ -1,0 +1,49 @@
+<ion-page>
+  <ion-header collapse="condense">
+    <ion-toolbar class="create-group-header">
+      <ion-buttons slot="start">
+        <ion-back-button defaultHref="/p/groups"></ion-back-button>
+      </ion-buttons>
+      <ion-title class="page-title">Create Group</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content class="create-group-content" fullscreen>
+    <div class="content-wrapper">
+      <ion-card class="create-group-card">
+        <ion-card-header class="create-group-card-header">
+          <div class="header-icon">
+            <ion-icon name="people-outline" class="header-icon-svg"></ion-icon>
+          </div>
+          <ion-card-title class="card-title">Start a New Workspace</ion-card-title>
+          <ion-card-subtitle class="card-subtitle">
+            Create a collaborative space where your team can share ideas, discuss projects, and work together.
+          </ion-card-subtitle>
+        </ion-card-header>
+
+        <ion-card-content class="create-group-card-content">
+          <form (ngSubmit)="submit()" class="create-group-form">
+            <div class="form-section">
+              <ion-item class="form-input-item">
+                <ion-label position="stacked" class="input-label">Group Name</ion-label>
+                <ion-input [(ngModel)]="name" name="name" placeholder="e.g. Design Sprint Team" required fill="outline"
+                  class="form-input">
+                </ion-input>
+              </ion-item>
+            </div>
+
+            <div class="form-info">
+              <ion-icon name="information-circle-outline" class="info-icon"></ion-icon>
+              <p class="info-text">You can invite teammates and customize settings after creating the group.</p>
+            </div>
+
+            <ion-button type="submit" expand="block" class="create-button" [disabled]="!name.trim()">
+              <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+              Create Group
+            </ion-button>
+          </form>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </ion-content>
+</ion-page>
